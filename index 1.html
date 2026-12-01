@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prachi Kanade — WordPress Developer</title>
+<meta name="description" content="Prachi Kanade — WordPress Developer from Indore with 2+ years of experience and 20+ live websites. Elementor, WooCommerce, custom themes, Figma-to-WordPress, PHP and performance optimization.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700;800&family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#fbf7ff;
+  --cream-2:#f0e9fd;
+  --green:#22114a;
+  --green-2:#5b2fc9;
+  --coral:#ff3d81;
+  --butter:#ffd23f;
+  --blush:#ffd3e4;
+  --mint:#ddd3ff;
+  --ink:#1d1530;
+  --teal:#14c8b4;
+  --orange:#ff8a3d;
+  --violet:#7b4dff;
+  --muted:#6b6283;
+  --line:rgba(34,17,74,.12);
+  --syne:'Syne',sans-serif;
+  --serif:'DM Serif Display',Georgia,serif;
+  --sans:'DM Sans',system-ui,sans-serif;
+  --mono:'DM Mono',ui-monospace,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{background:var(--cream);color:var(--ink);font-family:var(--sans);line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--coral);color:#fff}
+.wrap{padding-inline:5vw}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:20px 5vw;transition:.35s}
+nav.scrolled{background:rgba(251,246,239,.85);backdrop-filter:blur(14px);padding:12px 5vw;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px;font-family:var(--syne);font-weight:700;font-size:18px}
+.brand i{width:40px;height:40px;border-radius:12px;background:var(--green);color:var(--butter);display:grid;place-items:center;font-style:normal;font-family:var(--serif);font-size:22px;transform:rotate(-8deg);transition:.4s}
+.brand:hover i{transform:rotate(0)}
+.menu{display:flex;gap:6px;list-style:none;background:#fff;border:1px solid var(--line);padding:6px;border-radius:100px}
+.menu a{padding:8px 16px;border-radius:100px;font-size:14px;font-weight:500;transition:.25s;display:block}
+.menu a:hover{background:var(--green);color:#fff}
+.nav-cta{background:var(--coral);color:#fff;padding:11px 22px;border-radius:100px;font-weight:500;font-size:14px;transition:.3s}
+.nav-cta:hover{background:var(--green)}
+
+/* HERO */
+.hero{min-height:100vh;padding-top:130px;padding-bottom:50px;display:grid;grid-template-columns:1.15fr .85fr;gap:4vw;align-items:center;position:relative}
+.hello{display:inline-flex;align-items:center;gap:10px;background:var(--mint);color:var(--green);padding:8px 16px;border-radius:100px;font-size:14px;font-weight:500;margin-bottom:26px}
+.hello .wave{display:inline-block;animation:wave 2.2s infinite;transform-origin:70% 70%}
+@keyframes wave{0%,60%,100%{transform:rotate(0)}10%,30%{transform:rotate(16deg)}20%,40%{transform:rotate(-8deg)}}
+.hero h1{font-family:var(--syne);font-weight:800;font-size:clamp(56px,9vw,148px);line-height:.88;letter-spacing:-.045em;color:var(--green)}
+.hero h1 .it{font-family:var(--serif);font-weight:400;font-style:italic;color:var(--coral);letter-spacing:-.02em}
+.hero h1 .ul{position:relative;display:inline-block}
+.hero h1 .ul svg{position:absolute;left:0;bottom:-6%;width:100%;height:24%}
+.hero h1 .ul path{stroke-dasharray:600;stroke-dashoffset:600;animation:draw 1.6s .6s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.hero .lede{font-size:clamp(18px,1.6vw,22px);color:var(--muted);max-width:560px;margin-top:30px}
+.hero .lede b{color:var(--ink);font-weight:500}
+.btns{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap}
+.btn{padding:16px 28px;border-radius:100px;font-weight:500;display:inline-flex;align-items:center;gap:10px;transition:.3s;border:1.5px solid var(--green)}
+.btn.fill{background:var(--green);color:#fff}
+.btn.fill:hover{background:var(--coral);border-color:var(--coral);transform:translateY(-3px)}
+.btn.line:hover{background:var(--green);color:#fff}
+
+/* hero card stack */
+.stack{position:relative;height:540px}
+.card-hero{position:absolute;border-radius:28px;padding:26px;box-shadow:0 30px 60px -30px rgba(91,47,201,.45);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.ch-main{inset:40px 30px 70px 20px;background:var(--green);color:#fff;display:flex;flex-direction:column;justify-content:space-between;transform:rotate(-3deg);overflow:hidden}
+.ch-main::after{content:"";position:absolute;width:300px;height:300px;border-radius:50%;background:var(--coral);right:-110px;top:-110px;opacity:.9}
+.ch-main .mono{font-family:var(--mono);font-size:12px;color:var(--butter);position:relative;z-index:1}
+.ch-main .initials{font-family:var(--serif);font-size:clamp(110px,12vw,180px);line-height:.8;position:relative;z-index:1}
+.ch-main .initials em{color:var(--butter)}
+.ch-main .bottom{display:flex;justify-content:space-between;align-items:flex-end;position:relative;z-index:1}
+.ch-main .bottom b{font-family:var(--syne);font-size:19px;line-height:1.2;max-width:62%}
+.ch-stat{background:var(--butter);width:190px;right:-10px;bottom:20px;transform:rotate(6deg)}
+.ch-stat .n{font-family:var(--syne);font-weight:800;font-size:64px;line-height:1;color:var(--green)}
+.ch-stat p{font-size:14px;color:var(--green);font-weight:500}
+.ch-chip{background:#fff;top:0;right:0;padding:16px 20px;display:flex;align-items:center;gap:12px;transform:rotate(4deg)}
+.ch-chip .d{width:12px;height:12px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 5px rgba(34,197,94,.2)}
+.ch-chip span{font-size:14px;font-weight:500}
+.ch-tag{background:var(--blush);left:-10px;bottom:0;padding:14px 20px;transform:rotate(-6deg);font-family:var(--mono);font-size:13px}
+.stack:hover .ch-main{transform:rotate(0)}
+.stack:hover .ch-stat{transform:rotate(0) translateY(-10px)}
+.stack:hover .ch-chip{transform:rotate(0) translateY(-6px)}
+.stack:hover .ch-tag{transform:rotate(0) translateY(-6px)}
+
+/* stats strip */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1.5px solid var(--green);border-bottom:1.5px solid var(--green)}
+.stat{padding:34px 5vw 34px 0;border-right:1px solid var(--line);padding-left:2vw}
+.stat:first-child{padding-left:0}
+.stat:last-child{border:none}
+.stat .n{font-family:var(--syne);font-weight:800;font-size:clamp(44px,5vw,72px);line-height:1;color:var(--green);letter-spacing:-.04em}
+.stat .n span{color:var(--coral)}
+.stat .l{font-size:14px;color:var(--muted);margin-top:8px}
+
+/* marquee */
+.marquee{background:var(--green);color:var(--cream);padding:24px 0;overflow:hidden;white-space:nowrap;margin-top:90px}
+.marquee .track{display:inline-flex;animation:mq 34s linear infinite}
+.marquee span{font-family:var(--syne);font-weight:700;font-size:clamp(28px,3.8vw,54px);padding:0 24px;display:inline-flex;align-items:center;gap:48px;letter-spacing:-.02em}
+.marquee span:nth-child(even){font-family:var(--serif);font-weight:400;font-style:italic;color:var(--butter)}
+.marquee span::after{content:"";width:18px;height:18px;border-radius:50%;background:var(--coral)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* sections */
+section{padding:130px 0}
+.sh{display:grid;grid-template-columns:auto 1fr;gap:3vw;align-items:end;margin-bottom:64px}
+.sh .no{font-family:var(--serif);font-style:italic;font-size:clamp(60px,7vw,110px);line-height:.8;color:var(--coral)}
+.sh h2{font-family:var(--syne);font-weight:800;font-size:clamp(40px,5.6vw,84px);line-height:.95;letter-spacing:-.04em;color:var(--green)}
+.sh h2 em{font-family:var(--serif);font-weight:400;color:var(--ink)}
+.sh p{color:var(--muted);max-width:520px;margin-top:14px}
+.reveal{opacity:0;transform:translateY(46px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* ABOUT */
+.about{display:grid;grid-template-columns:1.3fr 1fr;gap:5vw;align-items:start}
+.about .quote{font-family:var(--serif);font-size:clamp(28px,3.2vw,48px);line-height:1.15;color:var(--green)}
+.about .quote em{color:var(--coral)}
+.about .quote .hl{background:linear-gradient(transparent 60%,var(--butter) 60%)}
+.about-side p{color:var(--muted);margin-bottom:18px;font-size:17px}
+.about-side .sig{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.sig span{padding:9px 16px;border-radius:100px;font-size:14px;font-weight:500;border:1.5px solid var(--green)}
+.sig span:nth-child(1){background:var(--mint)}
+.sig span:nth-child(2){background:var(--blush)}
+.sig span:nth-child(3){background:var(--butter)}
+
+/* SERVICES */
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.svc{border-radius:28px;padding:34px;min-height:300px;display:flex;flex-direction:column;border:1.5px solid var(--green);position:relative;overflow:hidden;transition:transform .4s,box-shadow .4s;background:#fff}
+.svc:hover{transform:translateY(-8px);box-shadow:8px 8px 0 var(--green)}
+.svc .ic{width:62px;height:62px;border-radius:18px;display:grid;place-items:center;font-size:28px;margin-bottom:auto}
+.svc h3{font-family:var(--syne);font-size:25px;line-height:1.1;letter-spacing:-.02em;margin:30px 0 10px;color:var(--green)}
+.svc p{color:var(--muted);font-size:15px}
+.svc .arr{position:absolute;top:30px;right:30px;width:42px;height:42px;border-radius:50%;border:1.5px solid var(--green);display:grid;place-items:center;transition:.35s}
+.svc:hover .arr{background:var(--coral);border-color:var(--coral);color:#fff;transform:rotate(-45deg)}
+
+/* EXPERIENCE */
+.jobs{display:grid;gap:22px}
+.job{display:grid;grid-template-columns:300px 1fr;border-radius:32px;overflow:hidden;border:1.5px solid var(--green);background:#fff}
+.job-l{padding:36px;background:var(--green);color:#fff;display:flex;flex-direction:column;gap:14px;position:relative;overflow:hidden}
+.job.alt .job-l{background:var(--coral)}
+.job-l .when{font-family:var(--mono);font-size:13px;color:var(--butter)}
+.job.alt .job-l .when{color:var(--green)}
+.job-l h3{font-family:var(--syne);font-size:30px;line-height:1.05;letter-spacing:-.02em}
+.job-l .role{font-family:var(--serif);font-style:italic;font-size:22px;opacity:.9}
+.job-l .live{display:inline-flex;align-items:center;gap:8px;background:var(--butter);color:var(--green);padding:6px 12px;border-radius:100px;font-size:12px;font-weight:700;width:fit-content;margin-top:auto}
+.job-l .live i{width:8px;height:8px;border-radius:50%;background:#16a34a;animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.2}}
+.job-l .big{position:absolute;right:-10px;bottom:-30px;font-family:var(--syne);font-weight:800;font-size:130px;line-height:1;opacity:.1}
+.job-r{padding:34px 38px}
+.job-r ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0 30px}
+.job-r li{padding:14px 0 14px 30px;border-bottom:1px dashed var(--line);position:relative;font-size:15px}
+.job-r li::before{content:"✦";position:absolute;left:0;top:14px;color:var(--coral)}
+.job-r .tech{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.job-r .tech span{font-family:var(--mono);font-size:12px;padding:6px 12px;background:var(--cream-2);border-radius:8px}
+
+/* LIVE WORK */
+.work-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
+.site{grid-column:span 2;border-radius:26px;overflow:hidden;background:#fff;border:1.5px solid var(--green);transition:transform .45s,box-shadow .45s;display:flex;flex-direction:column}
+.site.wide{grid-column:span 3}
+.site:hover{transform:translateY(-10px) rotate(-.6deg);box-shadow:10px 12px 0 var(--green)}
+.shot{height:230px;position:relative;overflow:hidden;background:var(--bg,var(--green));padding:20px 20px 0}
+.site.wide .shot{height:270px}
+.shot .win{background:#fff;border-radius:12px 12px 0 0;height:100%;overflow:hidden;box-shadow:0 -10px 40px -10px rgba(0,0,0,.35);transition:transform .6s}
+.site:hover .shot .win{transform:translateY(-10px) scale(1.02)}
+.win .bar{height:26px;background:#f0e9fd;display:flex;align-items:center;gap:6px;padding:0 10px}
+.win .bar i{width:8px;height:8px;border-radius:50%;background:#ddd3ff}
+.win .bar small{margin-left:8px;font-family:var(--mono);font-size:10px;color:var(--muted);background:#fff;padding:2px 10px;border-radius:100px}
+.win .pg{padding:14px}
+.win .nav2{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.win .nav2 b{font-family:var(--syne);font-size:13px;color:var(--acc,var(--green))}
+.win .nav2 span{display:flex;gap:6px}.win .nav2 span i{width:24px;height:6px;border-radius:4px;background:#e8e1f7}
+.win .hb{border-radius:10px;height:96px;background:var(--acc,var(--green));padding:14px;display:flex;flex-direction:column;justify-content:center;gap:7px;position:relative;overflow:hidden}
+.site.wide .win .hb{height:130px}
+.win .hb i{display:block;height:9px;border-radius:4px;background:rgba(255,255,255,.95);width:60%}
+.win .hb i:nth-child(2){width:40%;opacity:.7}
+.win .hb i:nth-child(3){width:56px;height:16px;border-radius:100px;background:var(--butter);margin-top:4px}
+.win .hb .glyph{position:absolute;right:14px;bottom:-6px;font-family:var(--serif);font-size:70px;color:rgba(255,255,255,.22);line-height:1}
+.win .row{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.win .row div{height:38px;border-radius:7px;background:#f4f0fc}
+.site .info{padding:22px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1.5px solid var(--green);margin-top:auto}
+.site .info h3{font-family:var(--syne);font-size:20px;letter-spacing:-.02em;color:var(--green);line-height:1.15}
+.site .info small{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.site .go{width:44px;height:44px;flex:none;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;transition:.35s}
+.site:hover .go{background:var(--coral);transform:rotate(-45deg)}
+.more{grid-column:span 2;border-radius:26px;background:var(--butter);border:1.5px solid var(--green);padding:30px;display:flex;flex-direction:column;justify-content:space-between}
+.more .n{font-family:var(--syne);font-weight:800;font-size:clamp(70px,8vw,110px);line-height:.9;color:var(--green);letter-spacing:-.05em}
+.more p{font-family:var(--serif);font-size:26px;line-height:1.15;color:var(--green)}
+
+/* SKILLS */
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.sk{border-radius:28px;padding:30px;border:1.5px solid var(--green);background:#fff;transition:.35s}
+.sk:hover{background:var(--c)}
+.sk .hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+.sk h3{font-family:var(--syne);font-size:22px;color:var(--green);letter-spacing:-.02em}
+.sk .bdg{width:46px;height:46px;border-radius:14px;background:var(--c);display:grid;place-items:center;font-size:20px;border:1.5px solid var(--green)}
+.sk:hover .bdg{background:#fff}
+.sk ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.sk li{font-size:14px;font-weight:500;padding:8px 14px;border-radius:100px;border:1px solid var(--line);background:var(--cream)}
+.sk.big{grid-column:span 2}
+.sk.big li{font-size:15px;padding:10px 18px}
+
+/* PROCESS */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;position:relative}
+.flow::before{content:"";position:absolute;top:44px;left:6%;right:6%;border-top:2px dashed var(--green);opacity:.35}
+.fstep{position:relative;text-align:left}
+.fstep .dot{width:88px;height:88px;border-radius:50%;background:var(--cream);border:1.5px solid var(--green);display:grid;place-items:center;font-family:var(--serif);font-style:italic;font-size:36px;color:var(--green);position:relative;z-index:1;transition:.35s}
+.fstep:hover .dot{background:var(--coral);color:#fff;border-color:var(--coral);transform:scale(1.08) rotate(-8deg)}
+.fstep h3{font-family:var(--syne);font-size:22px;color:var(--green);margin:22px 0 8px;letter-spacing:-.02em}
+.fstep p{color:var(--muted);font-size:15px;max-width:260px}
+
+/* EDUCATION */
+.edu{display:grid;grid-template-columns:1fr auto;align-items:center;gap:40px;border-radius:32px;padding:clamp(30px,4vw,54px);background:var(--mint);border:1.5px solid var(--green);position:relative;overflow:hidden}
+.edu .cap{position:absolute;right:-20px;top:-40px;font-size:200px;opacity:.12;transform:rotate(15deg)}
+.edu small{font-family:var(--mono);font-size:13px;color:var(--green-2)}
+.edu h3{font-family:var(--syne);font-size:clamp(30px,3.8vw,54px);line-height:1;color:var(--green);letter-spacing:-.03em;margin:12px 0}
+.edu h3 em{font-family:var(--serif);font-weight:400}
+.edu p{font-size:18px}
+.cgpa{width:170px;height:170px;border-radius:50%;background:var(--green);color:var(--butter);display:grid;place-items:center;text-align:center;position:relative;z-index:1}
+.cgpa b{font-family:var(--syne);font-size:54px;line-height:1;display:block}
+.cgpa span{font-family:var(--mono);font-size:12px;color:#fff}
+
+/* CONTACT */
+.contact{background:var(--green);color:var(--cream);border-radius:44px;margin:0 2.5vw;padding:120px 5vw 60px;position:relative;overflow:hidden}
+.contact .blob{position:absolute;border-radius:50%}
+.contact .b1{width:340px;height:340px;background:var(--coral);right:-90px;top:-90px}
+.contact .b2{width:160px;height:160px;background:var(--butter);right:200px;top:150px}
+.contact small.k{font-family:var(--mono);font-size:13px;color:var(--butter);position:relative}
+.contact h2{font-family:var(--syne);font-weight:800;font-size:clamp(54px,10vw,160px);line-height:.86;letter-spacing:-.05em;margin:22px 0 30px;position:relative}
+.contact h2 em{font-family:var(--serif);font-weight:400;color:var(--butter)}
+.contact .sub{font-size:20px;max-width:560px;opacity:.85;position:relative}
+.cgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:56px;position:relative}
+.cc{border:1.5px solid rgba(251,246,239,.3);border-radius:24px;padding:28px;transition:.35s;display:block}
+.cc:hover{background:var(--cream);color:var(--green);transform:translateY(-6px)}
+.cc small{font-family:var(--mono);font-size:12px;color:var(--butter);display:block;margin-bottom:12px}
+.cc:hover small{color:var(--coral)}
+.cc span{font-family:var(--syne);font-size:20px;font-weight:700;word-break:break-word}
+.mail-btn{display:inline-flex;align-items:center;gap:14px;margin-top:46px;background:var(--butter);color:var(--green);padding:20px 34px;border-radius:100px;font-family:var(--syne);font-weight:700;font-size:20px;transition:.3s;position:relative}
+.mail-btn:hover{background:var(--coral);color:#fff;gap:24px}
+
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:30px 5vw 40px;font-size:14px;color:var(--muted)}
+footer a:hover{color:var(--coral)}
+
+/* sticker cursor */
+.cursor{position:fixed;top:0;left:0;width:14px;height:14px;border-radius:50%;background:var(--coral);pointer-events:none;z-index:300;transform:translate(-50%,-50%);transition:width .25s,height .25s,opacity .25s;opacity:0;display:grid;place-items:center;color:#fff;font-size:11px;font-family:var(--mono);overflow:hidden;white-space:nowrap}
+.cursor.view{width:76px;height:76px}
+.cursor.view::after{content:"Visit ↗"}
+
+
+/* ===== creative colour layer ===== */
+body{background:
+  radial-gradient(900px 600px at 95% -5%,rgba(255,61,129,.16),transparent 60%),
+  radial-gradient(800px 600px at -10% 10%,rgba(123,77,255,.16),transparent 60%),
+  radial-gradient(700px 500px at 60% 55%,rgba(20,200,180,.08),transparent 60%),
+  var(--cream);}
+.hero h1 .it{background:linear-gradient(95deg,var(--coral),var(--orange) 45%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em}
+.hello{background:linear-gradient(90deg,var(--mint),var(--blush))}
+.ch-main{background:linear-gradient(150deg,#22114a 0%,#4a1f9e 60%,#7b4dff 100%)}
+.ch-main::after{background:radial-gradient(circle at 30% 30%,var(--orange),var(--coral))}
+.ch-stat{background:var(--butter)}
+.ch-tag{background:var(--teal);color:#fff}
+.stat .n{background:linear-gradient(135deg,var(--green),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat .n span{-webkit-text-fill-color:var(--coral)}
+.marquee{background:linear-gradient(90deg,#22114a,#5b2fc9 50%,#22114a)}
+.marquee span::after{background:linear-gradient(135deg,var(--coral),var(--orange))}
+.sh .no{background:linear-gradient(160deg,var(--coral),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.about .quote .hl{background:linear-gradient(transparent 58%,rgba(255,210,63,.85) 58%)}
+.svc:hover{box-shadow:8px 8px 0 var(--coral)}
+.svc:nth-child(3n+2):hover{box-shadow:8px 8px 0 var(--violet)}
+.svc:nth-child(3n):hover{box-shadow:8px 8px 0 var(--teal)}
+.job .job-l{background:linear-gradient(160deg,#22114a,#5b2fc9)}
+.job.alt .job-l{background:linear-gradient(160deg,var(--coral),var(--orange))}
+.job.alt .job-l .when{color:#22114a}
+.job-l .live i{background:var(--teal)}
+.site:hover{box-shadow:10px 12px 0 var(--coral)}
+.work-grid > *:nth-child(even):hover{box-shadow:10px 12px 0 var(--violet)}
+.site .go{background:linear-gradient(135deg,var(--green),var(--violet))}
+.more{background:linear-gradient(150deg,var(--butter),#ffb347)}
+.sk:nth-child(1) .bdg,.sk:nth-child(4) .bdg,.sk:nth-child(7) .bdg{background:var(--mint)}
+.sk:hover{border-color:var(--c)}
+.fstep:nth-child(2):hover .dot{background:var(--violet);border-color:var(--violet)}
+.fstep:nth-child(3):hover .dot{background:var(--teal);border-color:var(--teal)}
+.fstep:nth-child(4):hover .dot{background:var(--orange);border-color:var(--orange)}
+.flow::before{border-top:2px dashed var(--violet)}
+.edu{background:linear-gradient(120deg,var(--mint),var(--blush))}
+.cgpa{background:linear-gradient(150deg,#22114a,#7b4dff)}
+.contact{background:
+  radial-gradient(600px 400px at 85% 10%,rgba(255,61,129,.55),transparent 60%),
+  radial-gradient(500px 400px at 10% 100%,rgba(20,200,180,.35),transparent 60%),
+  linear-gradient(150deg,#1a0d3a,#3d1c8f)}
+.contact .b1{background:linear-gradient(135deg,var(--coral),var(--orange));opacity:.9}
+.contact .b2{background:var(--butter)}
+.mail-btn:hover{background:var(--teal)}
+.nav-cta{background:linear-gradient(135deg,var(--coral),var(--orange))}
+.nav-cta:hover{background:var(--green)}
+.brand i{background:linear-gradient(135deg,#22114a,#7b4dff)}
+.btn.fill:hover{background:linear-gradient(135deg,var(--coral),var(--orange));border-color:transparent}
+.cursor{background:linear-gradient(135deg,var(--coral),var(--violet))}
+
+@media (max-width:1000px){
+  .menu{display:none}
+  .hero,.about,.job{grid-template-columns:1fr}
+  .stack{height:440px;max-width:460px;width:100%;justify-self:center}
+  .stats{grid-template-columns:1fr 1fr}
+  .stat{border-bottom:1px solid var(--line);padding-left:0}
+  .svc-grid,.skills{grid-template-columns:1fr 1fr}
+  .sk.big{grid-column:span 2}
+  .work-grid{grid-template-columns:1fr 1fr}
+  .site,.site.wide,.more{grid-column:span 1}
+  .flow{grid-template-columns:1fr 1fr;row-gap:40px}
+  .flow::before{display:none}
+  .job-r ul{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .svc-grid,.skills,.work-grid,.cgrid{grid-template-columns:1fr}
+  .sk.big{grid-column:auto}
+  .flow{grid-template-columns:1fr}
+  .edu{grid-template-columns:1fr}
+  .cgpa{width:130px;height:130px}.cgpa b{font-size:40px}
+  .sh{grid-template-columns:1fr;gap:6px}
+  section{padding:90px 0}
+  .job-r{padding:26px}
+  .stack{height:380px}
+  .ch-stat{width:150px}.ch-stat .n{font-size:48px}
+  .cursor{display:none}
+  .nav-cta{padding:10px 16px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+  .hero h1 .ul path{stroke-dashoffset:0}
+}
+</style>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+
+<nav id="nav">
+  <a href="#top" class="brand"><i>p</i>Prachi Kanade</a>
+  <ul class="menu">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#work">Live Work</a></li>
+    <li><a href="#skills">Skills</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Let's talk</a>
+</nav>
+
+<main id="top">
+
+<!-- HERO -->
+<header class="wrap">
+  <div class="hero">
+    <div>
+      <div class="hello"><span class="wave">👋</span> Hello, I'm Prachi</div>
+      <h1>WordPress<br><span class="it">developer</span> who <span class="ul">ships.<svg viewBox="0 0 300 30" preserveAspectRatio="none"><path d="M4 22 C 80 4, 200 4, 296 18" stroke="#ff3d81" stroke-width="6" fill="none" stroke-linecap="round"/></svg></span></h1>
+      <p class="lede">I design, build and maintain <b>fast, responsive WordPress websites</b>, from pixel-perfect Figma conversions to WooCommerce stores, with <b>2+ years</b> of experience and <b>20+ live sites</b> delivered.</p>
+      <div class="btns">
+        <a href="#work" class="btn fill">See live websites →</a>
+        <a href="#contact" class="btn line">Hire me</a>
+      </div>
+    </div>
+    <div class="stack reveal" aria-hidden="true">
+      <div class="card-hero ch-main">
+        <div class="mono">// WordPress Developer · Indore</div>
+        <div class="initials">P<em>k.</em></div>
+        <div class="bottom"><b>Figma → WordPress<br>Elementor · WooCommerce</b></div>
+      </div>
+      <div class="card-hero ch-chip"><span class="d"></span><span>Currently at TechSimba</span></div>
+      <div class="card-hero ch-stat"><div class="n">20+</div><p>Live websites delivered &amp; maintained</p></div>
+      <div class="card-hero ch-tag">&lt;?php the_content(); ?&gt;</div>
+    </div>
+  </div>
+
+  <div class="stats reveal">
+    <div class="stat"><div class="n" data-count="2">0<span>+</span></div><div class="l">Years of experience</div></div>
+    <div class="stat"><div class="n" data-count="20">0<span>+</span></div><div class="l">Live websites</div></div>
+    <div class="stat"><div class="n" data-count="2">0</div><div class="l">Companies</div></div>
+    <div class="stat"><div class="n">8.1</div><div class="l">MCA CGPA</div></div>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true">
+  <div class="track">
+    <span>WordPress</span><span>Elementor</span><span>WooCommerce</span><span>Figma to WP</span><span>Custom Themes</span><span>Tailwind CSS</span><span>PHP &amp; MySQL</span><span>Page Speed</span>
+    <span>WordPress</span><span>Elementor</span><span>WooCommerce</span><span>Figma to WP</span><span>Custom Themes</span><span>Tailwind CSS</span><span>PHP &amp; MySQL</span><span>Page Speed</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about" class="wrap">
+  <div class="sh reveal"><div class="no">01</div><div><h2>About <em>me</em></h2></div></div>
+  <div class="about">
+    <p class="quote reveal">A results-oriented WordPress developer who turns <em>designs</em> into <span class="hl">responsive, fast-loading websites</span>, and keeps them running long after launch.</p>
+    <div class="about-side reveal">
+      <p>I'm Prachi, a WordPress Developer based in Indore with 2+ years of experience developing and customizing responsive websites. I work across WordPress, Elementor, WooCommerce, HTML, CSS and PHP, and I specialise in turning Figma designs into WordPress sites.</p>
+      <p>Beyond building, I handle the technical side too: theme and plugin customization, cPanel and hosting, domains, DNS and SSL, and basic database management. I've delivered and maintained more than 20 live websites.</p>
+      <div class="sig"><span>MCA graduate</span><span>Indore, MP</span><span>Open to opportunities</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="wrap" style="padding-top:20px">
+  <div class="sh reveal"><div class="no">02</div><div><h2>What I <em>do</em></h2><p>End-to-end WordPress work, from the first layout to the last DNS record.</p></div></div>
+  <div class="svc-grid">
+    <div class="svc reveal"><span class="arr">→</span><div class="ic" style="background:var(--mint)">🎨</div><h3>Figma to WordPress</h3><p>Pixel-perfect conversion of Figma and HTML designs into responsive WordPress websites with Elementor.</p></div>
+    <div class="svc reveal"><span class="arr">→</span><div class="ic" style="background:var(--blush)">🧩</div><h3>Custom Themes &amp; Customization</h3><p>Custom theme development and tailoring themes, layouts and components to each project's needs.</p></div>
+    <div class="svc reveal"><span class="arr">→</span><div class="ic" style="background:var(--butter)">🛒</div><h3>WooCommerce Stores</h3><p>Responsive e-commerce websites built and maintained with WordPress and WooCommerce.</p></div>
+    <div class="svc reveal"><span class="arr">→</span><div class="ic" style="background:var(--butter)">⚡</div><h3>Speed &amp; SEO</h3><p>Page speed and performance optimization, along with on-page SEO for better rankings and UX.</p></div>
+    <div class="svc reveal"><span class="arr">→</span><div class="ic" style="background:var(--mint)">🌐</div><h3>Hosting, Domains &amp; SSL</h3><p>cPanel management, domain and DNS configuration, SSL certificates and site migrations.</p></div>
+    <div class="svc reveal"><span class="arr">→</span><div class="ic" style="background:var(--blush)">🛠️</div><h3>Maintenance &amp; Fixes</h3><p>Troubleshooting WordPress and hosting issues, database upkeep and keeping sites healthy.</p></div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="wrap">
+  <div class="sh reveal"><div class="no">03</div><div><h2>Work <em>experience</em></h2></div></div>
+  <div class="jobs">
+    <article class="job reveal">
+      <div class="job-l">
+        <div class="when">Sep 2024 — Present</div>
+        <h3>TechSimba Pvt. Ltd.</h3>
+        <div class="role">WordPress Developer</div>
+        <div>Indore</div>
+        <span class="live"><i></i>Current role</span>
+        <div class="big">TS</div>
+      </div>
+      <div class="job-r">
+        <ul>
+          <li>Develop and maintain responsive WordPress websites using HTML, CSS, Bootstrap and Tailwind CSS.</li>
+          <li>Customize WordPress themes, layouts, components and functionality to project requirements.</li>
+          <li>Improve website performance, loading speed, responsiveness and overall user experience.</li>
+          <li>Perform basic database setup, migration, maintenance and optimization.</li>
+          <li>Configure and manage domains, DNS records and SSL certificates.</li>
+          <li>Use cPanel for file management, database setup, domain configuration and hosting tasks.</li>
+          <li>Troubleshoot and resolve WordPress, hosting and website-related issues.</li>
+          <li>Collaborate with the team to deliver projects to technical and business requirements.</li>
+        </ul>
+        <div class="tech"><span>WordPress</span><span>Bootstrap</span><span>Tailwind CSS</span><span>cPanel</span><span>DNS &amp; SSL</span><span>MySQL</span></div>
+      </div>
+    </article>
+    <article class="job alt reveal">
+      <div class="job-l">
+        <div class="when">Dec 2022 — Aug 2023</div>
+        <h3>DigiPrima Technologies</h3>
+        <div class="role">WordPress Developer</div>
+        <div>Indore</div>
+        <div class="big">DP</div>
+      </div>
+      <div class="job-r">
+        <ul>
+          <li>Designed and developed responsive web pages and user interfaces for multiple client projects.</li>
+          <li>Converted Figma designs into responsive WordPress websites using Elementor.</li>
+          <li>Customized WordPress themes, layouts and components based on project requirements.</li>
+          <li>Installed, configured and managed essential WordPress plugins.</li>
+          <li>Developed and maintained responsive e-commerce websites with WordPress and WooCommerce.</li>
+          <li>Collaborated with designers and developers on visually appealing, functional websites.</li>
+          <li>Assisted with website optimization and basic on-page SEO requirements.</li>
+        </ul>
+        <div class="tech"><span>Elementor</span><span>Figma</span><span>WooCommerce</span><span>Plugins</span><span>On-Page SEO</span></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- LIVE WORK -->
+<section id="work" class="wrap">
+  <div class="sh reveal"><div class="no">04</div><div><h2>Live <em>websites</em></h2><p>A selection of WordPress websites I've worked on that are live today. Click any card to visit.</p></div></div>
+  <div class="work-grid">
+    <a class="site wide reveal" href="https://thegfp.com" target="_blank" rel="noopener" style="--bg:var(--green);--acc:#22114a">
+      <div class="shot"><div class="win"><div class="bar"><i></i><i></i><i></i><small>thegfp.com</small></div><div class="pg"><div class="nav2"><b>GFP</b><span><i></i><i></i><i></i></span></div><div class="hb" style="background:#5b2fc9"><i></i><i></i><i></i><span class="glyph">G</span></div><div class="row"><div></div><div></div><div></div></div></div></div></div>
+      <div class="info"><div><h3>The GFP</h3><small>thegfp.com</small></div><span class="go">→</span></div>
+    </a>
+    <a class="site wide reveal" href="https://linkglobal.com" target="_blank" rel="noopener" style="--bg:var(--coral)">
+      <div class="shot"><div class="win"><div class="bar"><i></i><i></i><i></i><small>linkglobal.com</small></div><div class="pg"><div class="nav2"><b style="color:#ff3d81">LinkGlobal</b><span><i></i><i></i><i></i></span></div><div class="hb" style="background:#ff3d81"><i></i><i></i><i></i><span class="glyph">L</span></div><div class="row"><div></div><div></div><div></div></div></div></div></div>
+      <div class="info"><div><h3>Link Global</h3><small>linkglobal.com</small></div><span class="go">→</span></div>
+    </a>
+    <a class="site reveal" href="https://globalfreightnet.org" target="_blank" rel="noopener" style="--bg:var(--butter)">
+      <div class="shot"><div class="win"><div class="bar"><i></i><i></i><i></i><small>globalfreightnet.org</small></div><div class="pg"><div class="nav2"><b>GFN</b><span><i></i><i></i></span></div><div class="hb" style="background:#14c8b4"><i></i><i></i><i></i><span class="glyph">F</span></div></div></div></div>
+      <div class="info"><div><h3>Global Freight Net</h3><small>globalfreightnet.org</small></div><span class="go">→</span></div>
+    </a>
+    <a class="site reveal" href="https://yournetworkpartner.com" target="_blank" rel="noopener" style="--bg:var(--mint)">
+      <div class="shot"><div class="win"><div class="bar"><i></i><i></i><i></i><small>yournetworkpartner.com</small></div><div class="pg"><div class="nav2"><b style="color:#7b4dff">YNP</b><span><i></i><i></i></span></div><div class="hb" style="background:#7b4dff"><i></i><i></i><i></i><span class="glyph">N</span></div></div></div></div>
+      <div class="info"><div><h3>Your Network Partner</h3><small>yournetworkpartner.com</small></div><span class="go">→</span></div>
+    </a>
+    <a class="site reveal" href="https://hfreight.com" target="_blank" rel="noopener" style="--bg:var(--blush)">
+      <div class="shot"><div class="win"><div class="bar"><i></i><i></i><i></i><small>hfreight.com</small></div><div class="pg"><div class="nav2"><b style="color:#ff8a3d">H Freight</b><span><i></i><i></i></span></div><div class="hb" style="background:#ff8a3d"><i></i><i></i><i></i><span class="glyph">H</span></div></div></div></div>
+      <div class="info"><div><h3>H Freight</h3><small>hfreight.com</small></div><span class="go">→</span></div>
+    </a>
+    <div class="site reveal" style="--bg:#14c8b4">
+      <div class="shot"><div class="win"><div class="bar"><i></i><i></i><i></i><small>primaplus</small></div><div class="pg"><div class="nav2"><b style="color:#14c8b4">PrimaPlus</b><span><i></i><i></i></span></div><div class="hb" style="background:#22114a"><i></i><i></i><i></i><span class="glyph">P</span></div></div></div></div>
+      <div class="info"><div><h3>PrimaPlus</h3><small>WordPress website</small></div><span class="go">✓</span></div>
+    </div>
+    <div class="site reveal" style="--bg:#1c1a17">
+      <div class="shot"><div class="win"><div class="bar"><i></i><i></i><i></i><small>betrix</small></div><div class="pg"><div class="nav2"><b style="color:#1c1a17">Betrix</b><span><i></i><i></i></span></div><div class="hb" style="background:#ff3d81"><i></i><i></i><i></i><span class="glyph">B</span></div></div></div></div>
+      <div class="info"><div><h3>Betrix</h3><small>WordPress website</small></div><span class="go">✓</span></div>
+    </div>
+    <div class="more reveal">
+      <div class="n">20+</div>
+      <p>live websites delivered &amp; maintained across business, logistics &amp; e-commerce.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="wrap">
+  <div class="sh reveal"><div class="no">05</div><div><h2>Skills &amp; <em>toolkit</em></h2></div></div>
+  <div class="skills">
+    <div class="sk big reveal" style="--c:var(--mint)">
+      <div class="hd"><h3>WordPress</h3><span class="bdg">W</span></div>
+      <ul><li>Custom Theme Development</li><li>Theme Customization</li><li>Elementor</li><li>WPBakery</li><li>Divi Builder</li><li>Figma-to-WordPress</li><li>HTML-to-WordPress</li><li>Plugin Setup &amp; Management</li></ul>
+    </div>
+    <div class="sk reveal" style="--c:var(--blush)">
+      <div class="hd"><h3>E-commerce</h3><span class="bdg">🛒</span></div>
+      <ul><li>WooCommerce</li><li>Responsive Store Design</li></ul>
+    </div>
+    <div class="sk reveal" style="--c:var(--butter)">
+      <div class="hd"><h3>Frontend</h3><span class="bdg">&lt;/&gt;</span></div>
+      <ul><li>HTML5</li><li>CSS3</li><li>Bootstrap</li><li>Tailwind CSS</li><li>Responsive Web Design</li></ul>
+    </div>
+    <div class="sk reveal" style="--c:var(--mint)">
+      <div class="hd"><h3>Backend &amp; Database</h3><span class="bdg">🗄️</span></div>
+      <ul><li>PHP</li><li>MySQL</li><li>phpMyAdmin</li><li>Database Migration</li></ul>
+    </div>
+    <div class="sk reveal" style="--c:var(--blush)">
+      <div class="hd"><h3>SEO &amp; Optimization</h3><span class="bdg">⚡</span></div>
+      <ul><li>On-Page SEO</li><li>Performance Optimization</li><li>Page Speed Optimization</li></ul>
+    </div>
+    <div class="sk big reveal" style="--c:var(--butter)">
+      <div class="hd"><h3>Hosting &amp; Server</h3><span class="bdg">🌐</span></div>
+      <ul><li>cPanel</li><li>Web Hosting</li><li>Domain Configuration</li><li>DNS Records</li><li>SSL Certificates</li><li>Website Migration</li><li>Troubleshooting</li></ul>
+    </div>
+    <div class="sk reveal" style="--c:var(--mint)">
+      <div class="hd"><h3>Design</h3><span class="bdg">🎨</span></div>
+      <ul><li>Figma</li><li>UI Implementation</li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process" class="wrap">
+  <div class="sh reveal"><div class="no">06</div><div><h2>From design <em>to live</em></h2><p>How a project moves from a Figma file to a fast, live WordPress website.</p></div></div>
+  <div class="flow">
+    <div class="fstep reveal"><div class="dot">i.</div><h3>Understand</h3><p>Go through the Figma design and the technical and business requirements.</p></div>
+    <div class="fstep reveal"><div class="dot">ii.</div><h3>Build</h3><p>Develop with WordPress, Elementor or a custom theme, plus the plugins it needs.</p></div>
+    <div class="fstep reveal"><div class="dot">iii.</div><h3>Optimize</h3><p>Responsive checks, page speed tuning and on-page SEO.</p></div>
+    <div class="fstep reveal"><div class="dot">iv.</div><h3>Launch &amp; Care</h3><p>Hosting, domain, DNS and SSL setup, then ongoing maintenance.</p></div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education" class="wrap" style="padding-top:40px">
+  <div class="sh reveal"><div class="no">07</div><div><h2>Edu<em>cation</em></h2></div></div>
+  <div class="edu reveal">
+    <span class="cap">🎓</span>
+    <div style="position:relative">
+      <small>2019 — 2021</small>
+      <h3>Master of Computer <em>Applications</em> (MCA)</h3>
+      <p>IPS Academy, Indore</p>
+    </div>
+    <div class="cgpa"><div><b>8.1</b><span>CGPA</span></div></div>
+  </div>
+</section>
+
+</main>
+
+<!-- CONTACT -->
+<section id="contact" class="contact">
+  <span class="blob b1"></span><span class="blob b2"></span>
+  <small class="k">08 — Get in touch</small>
+  <h2>Have a project?<br>Let's make it <em>live.</em></h2>
+  <p class="sub">Open to WordPress developer roles and freelance projects. Drop a message and I'll get back to you.</p>
+  <div class="cgrid">
+    <a class="cc" href="mailto:kanadeprachi117@gmail.com"><small>Email</small><span>kanadeprachi117@gmail.com</span></a>
+    <a class="cc" href="tel:+919109437487"><small>Phone</small><span>+91 91094 37487</span></a>
+    <div class="cc"><small>Location</small><span>Indore, Madhya Pradesh</span></div>
+  </div>
+  <a class="mail-btn" href="mailto:kanadeprachi117@gmail.com">Send an email <span>→</span></a>
+</section>
+
+<footer>
+  <span>© <span id="yr"></span> Prachi Kanade · WordPress Developer</span>
+  <a href="#top">Back to top ↑</a>
+</footer>
+
+<script>
+// nav on scroll
+const nav=document.getElementById('nav');
+addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>40));
+
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach((r,k)=>{r.style.transitionDelay=(k%3)*0.08+'s';io.observe(r)});
+
+// counters
+const co=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;co.unobserve(e.target);
+  e.target.querySelectorAll('[data-count]').forEach(n=>{
+    const end=+n.dataset.count,sp=n.querySelector('span');let v=0;
+    const step=()=>{v++;n.firstChild.textContent=v;if(v<end)setTimeout(step,1000/end)};
+    n.firstChild.textContent='0';step();
+  });
+}),{threshold:.4});
+co.observe(document.querySelector('.stats'));
+
+// cursor
+const c=document.getElementById('cursor');
+addEventListener('mousemove',e=>{c.style.opacity=1;c.style.left=e.clientX+'px';c.style.top=e.clientY+'px'});
+document.querySelectorAll('a.site').forEach(s=>{
+  s.addEventListener('mouseenter',()=>c.classList.add('view'));
+  s.addEventListener('mouseleave',()=>c.classList.remove('view'));
+});
+
+document.getElementById('yr').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
